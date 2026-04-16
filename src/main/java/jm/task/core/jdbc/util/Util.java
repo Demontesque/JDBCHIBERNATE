@@ -28,9 +28,33 @@ public class Util {
         }
     }
 
+    //DLya Hibernate
+    private static SessionFactory sessionFactory;
+
+    public static SessionFactory getSessionFactory() {
+        if (sessionFactory == null) {
+            try {
+                Properties properties = new Properties();
+                properties.put(Environment.DRIVER, "org.postgresql.Driver");
+                properties.put(Environment.URL, URL);
+                properties.put(Environment.USER, USER);
+                properties.put(Environment.PASS, PASSWORD);
+                properties.put(Environment.DIALECT, "org.hibernate.dialect.PostgreSQL95Dialect");
+                properties.put(Environment.HBM2DDL_AUTO, "");
+                properties.put(Environment.SHOW_SQL, true);
+                sessionFactory = new Configuration()
+                        .setProperties(properties)
+                        .addAnnotatedClass(User.class)
+                        .buildSessionFactory();
+            } catch (Exception e) {
+                throw new RuntimeException("Oshibka sozdaniya SessionFActory", e);
+
+            }
+        }
+        return sessionFactory;
 
     }
-
+}
 
     // реализуйте настройку соеденения с БД
 
